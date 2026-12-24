@@ -1,0 +1,15 @@
+# English translations of the preview IG's own fields. Breadcrumbs, TOC
+# entries and captions render from ImplementationGuide.definition.page.title.
+# msgid must equal the exact German source text.
+
+#: ImplementationGuide.title
+msgid "MiHUB-IG-Vorlage – Vorschau"
+msgstr "MiHUB IG template – preview"
+
+#: ImplementationGuide.definition.page.title
+msgid "Startseite"
+msgstr "Home"
+
+#: ImplementationGuide.definition.page.title
+msgid "Hinweise zur Übersetzung"
+msgstr "Translation information"
