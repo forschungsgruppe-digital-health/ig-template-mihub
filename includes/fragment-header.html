@@ -2,19 +2,17 @@
      base ships includes/fragment-header.html as a single comment and includes
      it inside "#segment-header > .container", before the #ig-status block).
      Two marks: the HL7 FHIR logo in #family-nav (fhir-logo-www.png ships with
-     fhir2.base.template) and the MiHUB wordmark in #project-nav. The wordmark
-     is text until the MiHUB logo is approved for public use. To switch to the
-     logo, replace the span by an <img> and add the SVG to
-     content/assets/images/ (the upstream documentation (docs/upstream.md)). -->
+     fhir2.base.template) and the MiHUB logo in #project-nav. The logo file is
+     the unchanged PNG from https://mihub.digital (see NOTICE.md). It is not
+     covered by the CC0 licence of this repository. -->
 <div id="family-nav">
   <a id="family-logo" no-external="true" href="https://hl7.org/fhir">
     <img height="50" alt="HL7 FHIR" src="{{site.data.info.assets}}assets/images/fhir-logo-www.png"/>
   </a>
 </div>
 <div id="project-nav">
-  <a id="project-logo" class="ig-wordmark" no-external="true" href="https://mihub.digital/">
-    <span class="ig-wordmark-name">MiHUB</span>
-    <span class="ig-wordmark-sub">Medical Informatics Hub</span>
+  <a id="project-logo" no-external="true" href="https://mihub.digital/">
+    <img height="110" alt="MiHUB – Digitale FortschrittsHubs Gesundheit" src="{{site.data.info.assets}}assets/images/logo-mihub.png"/>
   </a>
 </div>
 <!-- Font-size control (A / A+ / A++): three reader-selectable levels; level A

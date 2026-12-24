@@ -4,7 +4,7 @@ Upstream: `medizininformatik-initiative/ig-template-mii-kds`, v1.4.2, commit `1d
 
 ## Taken over unchanged
 
-- Rule blocks in `content/assets/css/template-base.css` (highlight boxes, narrative tables, font-size control, back-to-top button). One block for the text wordmark was added at the end.
+- Rule blocks in `content/assets/css/template-base.css` (highlight boxes, narrative tables, font-size control, back-to-top button).
 - `includes/fragment-language.html`, `includes/structure-tabs.html`, `includes/template-page.html`, `includes/template-page-md.html`, `layouts/`.
 - Scripts and tests for update checks, the pages index, toolchain pins, table and highlight styles.
 - Workflows `pr-title`, `dependency-check`, `cleanup-gh-pages`, `release-please`, `security-scan`, `ig-preview`, `release-demo`, with the changes below.
@@ -15,8 +15,8 @@ Upstream: `medizininformatik-initiative/ig-template-mii-kds`, v1.4.2, commit `1d
 |---|---|---|
 | Package | `de.medizininformatikinitiative.template` 1.4.2 | `de.mihub.template` 0.1.0 |
 | Design | Two palettes (`num-diz.css` default, `mii.css`) selected by `input/data/brand.json` | One palette `mihub.css`, no switch |
-| Header | NUM-DIZ or MII logo | Text wordmark until the MiHUB logo is approved |
-| Footer | Links to NUM and MII, imprint of NUM | Links to MiHUB, MII and NUM, imprint of TU Dresden |
+| Header | NUM-DIZ or MII logo, 50 px high | MiHUB logo from mihub.digital, 110 px high |
+| Footer | Links to NUM and MII, imprint of NUM | Links to MiHUB, MII and NUM, imprint of TU Dresden, privacy page of MiHUB |
 | Preview language | English default, German translation | German default, English translation |
 | Terminology in CI | SU-TermServ through a client-certificate proxy, fallback `tx.fhir.org` | `tx.fhir.org`, or the variable `TX_SERVER`. No secret |
 | QA gate of the release demo | Suspended | Active |
@@ -30,9 +30,9 @@ Upstream: `medizininformatik-initiative/ig-template-mii-kds`, v1.4.2, commit `1d
 
 ## Still open
 
-- Mobile layout of the header: on narrow screens the IG title wraps tightly next to the wordmark.
+- Mobile layout of the header: on narrow screens the IG title wraps tightly next to the logo.
 - The deprecated `mii-*` aliases in `template-base.css` are still present. They are harmless and can be removed.
-- Funding notice and privacy link in the footer.
+- Funding notice in the footer.
 - The breadcrumb entry of the table of contents reads "Table of Contents" on German pages. SUSHI generates this title in English and a `toc.html` entry under `pages` makes the IG Publisher fail.
 - Comments in workflows and scripts still point to upstream documentation in some places.
 

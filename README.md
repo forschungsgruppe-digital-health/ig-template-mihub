@@ -6,7 +6,7 @@ The template carries the look of the guides: header, footer, colours, highlight 
 
 ## Status
 
-Version 0.1.0, not yet released. The header shows a text wordmark. The MiHUB logo is added once its public use is approved.
+Version 0.1.0, not yet released.
 
 ## Use in an implementation guide
 
@@ -57,6 +57,6 @@ No workflow needs a secret. The terminology server is `https://tx.fhir.org`. The
 
 This template is derived from [`ig-template-mii-kds`](https://github.com/medizininformatik-initiative/ig-template-mii-kds) v1.4.2 of the Medical Informatics Initiative, published under CC0-1.0. See [NOTICE.md](NOTICE.md) and [docs/upstream.md](docs/upstream.md) for what was taken over and what was changed.
 
-Licence: [CC0-1.0](LICENSE).
+Licence: [CC0-1.0](LICENSE). The MiHUB logo is excluded, see [NOTICE.md](NOTICE.md).
 
 HL7®, FHIR® and the FHIR flame design are registered trademarks of Health Level Seven International. Their use does not constitute endorsement by HL7.
