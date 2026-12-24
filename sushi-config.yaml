@@ -1,0 +1,31 @@
+id: de.medizininformatikinitiative.template.preview
+packageId: de.medizininformatikinitiative.template.preview
+canonical: https://github.com/medizininformatik-initiative/ig-template-mii-kds
+name: MIIKDSTemplatePreview
+title: MII KDS IG Template — Preview
+description: >-
+  Minimal preview IG that builds the de.medizininformatikinitiative.template IG
+  template standalone so its branding (header, footer, CSS, logo) is rendered
+  and visually reviewable in English (default) and German. Not an MII KDS
+  module.
+status: draft
+version: 1.4.2
+releaseLabel: ci-build
+fhirVersion: 4.0.1
+license: CC0-1.0
+copyrightYear: 2027+
+publisher:
+  name: NUM-DIZ
+  url: https://www.netzwerk-universitaetsmedizin.de
+jurisdiction: urn:iso:std:iso:3166#DE "Germany"
+parameters:
+  i18n-default-lang: en
+  i18n-lang:
+    - de
+  translation-sources:
+    - input/translations/de
+pages:
+  index.md:
+    title: Home
+  translationinfo.md:
+    title: Translation information
