@@ -346,24 +346,3 @@ html[data-fontsize="2"] #segment-footer { zoom: 1.25; }
 pre.json[class*="language-"] { background: #EFFFEF; padding: 5px; margin: 0 0 10px; font-size: 11px; text-shadow: none; }
 pre.json code[class*="language-"] { color: inherit; text-shadow: none; }
 pre.json code[class*="language-"] .token { color: inherit; background: transparent; text-shadow: none; font-weight: inherit; }
-
-/* wordmark - text mark in the header until a logo is approved
-   (includes/fragment-header.html). Colours come from the palette. */
-#project-nav .ig-wordmark {
-  display: inline-block;
-  line-height: 1.1;
-  text-decoration: none;
-  padding: 6px 0;
-}
-#project-nav .ig-wordmark-name {
-  display: block;
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--link-hover-color);
-}
-#project-nav .ig-wordmark-sub {
-  display: block;
-  font-size: 12px;
-  color: var(--ig-status-text-color);
-}

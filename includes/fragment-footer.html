@@ -10,9 +10,9 @@
      a language-folder page, '' on a root page.
      Values from the IG are escaped and feedback-dashboard links are limited
      to http, https, mailto or relative, as in the base fragment.
-     TODO(MS): funding notice and privacy link are not yet provided. -->
+     TODO(MS): the funding notice is not yet provided. -->
 {% assign rootpath = '../' %}{% if page.dir == '/' %}{% assign rootpath = '' %}{% endif %}
-{% if include.lang == 'de' %}{% assign lbl_links = 'Links' %}{% assign lbl_toc = 'Inhaltsverzeichnis' %}{% assign lbl_qa = 'QA-Bericht' %}{% assign imprinturl = 'https://tu-dresden.de/impressum' %}{% assign lbl_imprint = 'Impressum' %}{% else %}{% assign lbl_links = 'Links' %}{% assign lbl_toc = 'Table of Contents' %}{% assign lbl_qa = 'QA Report' %}{% assign imprinturl = 'https://tu-dresden.de/impressum' %}{% assign lbl_imprint = 'Legal notice' %}{% endif %}
+{% if include.lang == 'de' %}{% assign lbl_links = 'Links' %}{% assign lbl_toc = 'Inhaltsverzeichnis' %}{% assign lbl_qa = 'QA-Bericht' %}{% assign imprinturl = 'https://tu-dresden.de/impressum' %}{% assign lbl_imprint = 'Impressum' %}{% assign lbl_privacy = 'Datenschutz' %}{% else %}{% assign lbl_links = 'Links' %}{% assign lbl_toc = 'Table of Contents' %}{% assign lbl_qa = 'QA Report' %}{% assign imprinturl = 'https://tu-dresden.de/impressum' %}{% assign lbl_imprint = 'Legal notice' %}{% assign lbl_privacy = 'Privacy' %}{% endif %}
           {{ lbl_links }}: <a style="color: var(--footer-hyperlink-text-color)" href="{{site.data.info.assets | escape}}toc.html">{{ lbl_toc }}</a> |
                  <a style="color: var(--footer-hyperlink-text-color)" href="{{ rootpath }}qa.html">{{ lbl_qa }}</a>
                  {% for feedbacklink in site.data.features.feedback %}{% if feedbacklink.dashboard %}{% comment %}IG-supplied link: only http, https, mailto or relative{% endcomment %}{% assign dashUrl = feedbacklink.dashboard.url | strip %}{% assign linkScheme = dashUrl | split: ':' | first | downcase %}{% if dashUrl contains ':' and linkScheme != 'http' and linkScheme != 'https' and linkScheme != 'mailto' %}{% assign dashUrl = '' %}{% endif %}{% if dashUrl != '' %} | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="{{dashUrl | escape}}">{{feedbacklink.dashboard.label | escape}}</a>{% endif %}{% endif %}{% endfor %}
@@ -20,6 +20,7 @@
                  | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="https://www.medizininformatik-initiative.de/">medizininformatik-initiative.de</a>
                  | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="https://www.netzwerk-universitaetsmedizin.de/">netzwerk-universitaetsmedizin.de</a>
                  | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="{{ imprinturl }}">{{ lbl_imprint }}</a>
+                 | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="https://mihub.digital/datenschutz">{{ lbl_privacy }}</a>
                  <br/>
                  <!-- HL7 trademark attribution, required wherever the FHIR flame renders. The sentence is HL7's wording and stays in English. -->
                  <span>HL7®, FHIR® and the FHIR flame design are registered trademarks of Health Level Seven International. Their use does not constitute endorsement by HL7.</span>
