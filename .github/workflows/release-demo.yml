@@ -257,7 +257,7 @@ jobs:
           # template (ig.ini `template = #.`), so it trusts that folder - for
           # this run and this checkout only.
           java -Xmx6g -jar publisher.jar -ig ig.ini -tx "${TX}" \
-            -trust-template "${GITHUB_WORKSPACE}"
+            -trust-template "${GITHUB_WORKSPACE}/release-src"
 
       - name: Enforce QA gate (errors must be 0) and verify the rendered version
         if: ${{ steps.tag.outputs.skip != 'true' }}
