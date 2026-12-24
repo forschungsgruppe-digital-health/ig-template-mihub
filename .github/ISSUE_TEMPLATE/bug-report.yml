@@ -38,7 +38,7 @@ body:
     id: template-version
     attributes:
       label: Template version
-      description: The version of `de.medizininformatikinitiative.template` your IG references.
+      description: The version of `de.mihub.template` your IG references.
       placeholder: e.g. 0.1.0
     validations:
       required: true

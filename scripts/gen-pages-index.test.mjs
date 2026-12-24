@@ -21,8 +21,8 @@ import {
 } from "./gen-pages-index.mjs";
 
 const BASE = {
-  repo: "ig-template-mii-kds",
-  repoUrl: "https://github.com/medizininformatik-initiative/ig-template-mii-kds",
+  repo: "ig-template-mihub",
+  repoUrl: "https://github.com/forschungsgruppe-digital-health/ig-template-mihub",
 };
 
 function hrefs(html) {
@@ -33,15 +33,15 @@ test("normal case: dev preview + latest demo with a root index.html", () => {
   const html = generateIndex({ ...BASE, dev: true, demoTag: "v1.3.3", demoEntries: ["index.html"] });
   assert.match(html, /<a href="branches\/dev\/">branches\/dev\/<\/a>/);
   assert.match(html, /<a href="demo\/v1\.3\.3\/">demo\/v1\.3\.3\/<\/a>/);
-  // The header line names the repo and links the MII repository.
+  // The header line names the repo and links the repository.
   assert.match(
     html,
-    /<a href="https:\/\/github\.com\/medizininformatik-initiative\/ig-template-mii-kds">ig-template-mii-kds<\/a>/,
+    /<a href="https:\/\/github\.com\/forschungsgruppe-digital-health\/ig-template-mihub">ig-template-mihub<\/a>/,
   );
-  assert.match(html, /<title>ig-template-mii-kds<\/title>/);
+  assert.match(html, /<title>ig-template-mihub<\/title>/);
   // Exactly three links: header, dev preview, demo — nothing else.
   assert.deepEqual(hrefs(html), [
-    "https://github.com/medizininformatik-initiative/ig-template-mii-kds",
+    "https://github.com/forschungsgruppe-digital-health/ig-template-mihub",
     "branches/dev/",
     "demo/v1.3.3/",
   ]);
@@ -93,7 +93,7 @@ test("semver ordering is numeric per field: v0.10.0 > v0.9.9", () => {
 
 test("the old landing-page content is gone: no showcase, no prose links", () => {
   const html = generateIndex({ ...BASE, dev: true, demoTag: "v1.3.3", demoEntries: ["index.html"] });
-  for (const remnant of [/showcase/i, /sandbox/i, /Rendered demo/, /release notes/i, /Forschungsgruppe/i]) {
+  for (const remnant of [/showcase/i, /sandbox/i, /Rendered demo/, /release notes/i]) {
     assert.doesNotMatch(html, remnant);
   }
 });

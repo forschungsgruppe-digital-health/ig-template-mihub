@@ -1,13 +1,13 @@
 {
-  "package-id": "de.medizininformatikinitiative.template",
-  "title": "MII template for KDS module Implementation Guides",
-  "canonical": "https://github.com/medizininformatik-initiative/ig-template-mii-kds",
-  "introduction": "IG-Publisher template carrying the Medizininformatik-Initiative corporate design, derived from fhir2.base.template (pinned to the fixed release 1.1.1)",
+  "package-id": "de.mihub.template",
+  "title": "MiHUB template for FHIR Implementation Guides",
+  "canonical": "https://github.com/forschungsgruppe-digital-health/ig-template-mihub",
+  "introduction": "IG Publisher template with the MiHUB design, derived from fhir2.base.template (pinned to the fixed release 1.1.1)",
   "list": [
     {
-      "version": "1.4.2",
-      "desc": "Source at https://github.com/medizininformatik-initiative/ig-template-mii-kds",
-      "path": "https://github.com/medizininformatik-initiative/ig-template-mii-kds",
+      "version": "0.1.0",
+      "desc": "Source at https://github.com/forschungsgruppe-digital-health/ig-template-mihub",
+      "path": "https://github.com/forschungsgruppe-digital-health/ig-template-mihub",
       "status": "ci-build",
       "current": true
     }

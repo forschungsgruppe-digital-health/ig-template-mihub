@@ -4,7 +4,7 @@
 #            subject Release Please reads to choose the next version and to
 #            write the release notes. A title without a Conventional Commits
 #            type silently drops out of the notes, which is how modules miss
-#            changes (mii-kds-module-template docs/adr/0006).
+#            changes.
 # Trigger:   pull_request (opened, edited, synchronize, reopened).
 name: PR title
 

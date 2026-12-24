@@ -1,42 +1,21 @@
-<!-- Branding override for the fhir2.base.template header placeholder
-     (base ships includes/fragment-header.html as a single comment; it is included
-     inside "#segment-header > .container", before the #ig-status block).
-     Language handling: only the asset and its descriptive alt text switch on
-     include.lang (the pattern kerndatensatz-basis uses); no translatable UI
-     strings are hard-coded.
-     Brand handling: the project logo additionally switches on
-     site.data.brand.design (input/data/brand.json in the consuming IG, see
-     docs/styleguide.md §10). Only the exact value 'mii' selects the MII
-     logos - anything else, including no brand.json at all, falls through to
-     the NUM-DIZ default.
-     Two logos, mirroring kerndatensatz-basis: the HL7 FHIR logo (links to the
-     FHIR spec) in #family-nav, and the project logo in #project-nav.
-     fhir-logo-www.png is shipped by fhir2.base.template
-     (content/assets/images/), so it resolves from the inherited assets without
-     shipping it here. -->
+<!-- Branding override for the fhir2.base.template header placeholder (the
+     base ships includes/fragment-header.html as a single comment and includes
+     it inside "#segment-header > .container", before the #ig-status block).
+     Two marks: the HL7 FHIR logo in #family-nav (fhir-logo-www.png ships with
+     fhir2.base.template) and the MiHUB wordmark in #project-nav. The wordmark
+     is text until the MiHUB logo is approved for public use. To switch to the
+     logo, replace the span by an <img> and add the SVG to
+     content/assets/images/ (the upstream documentation (docs/upstream.md)). -->
 <div id="family-nav">
   <a id="family-logo" no-external="true" href="https://hl7.org/fhir">
     <img height="50" alt="HL7 FHIR" src="{{site.data.info.assets}}assets/images/fhir-logo-www.png"/>
   </a>
 </div>
 <div id="project-nav">
-{% if site.data.brand.design == 'mii' %}
-  <a id="project-logo" no-external="true" href="https://www.medizininformatik-initiative.de/">
-{% if include.lang == 'de' %}
-    <img height="50" alt="Medizininformatik-Initiative (MII)" src="{{site.data.info.assets}}assets/images/logo-de.svg"/>
-{% else %}
-    <img height="50" alt="Medical Informatics Initiative (MII)" src="{{site.data.info.assets}}assets/images/logo-en.svg"/>
-{% endif %}
+  <a id="project-logo" class="ig-wordmark" no-external="true" href="https://mihub.digital/">
+    <span class="ig-wordmark-name">MiHUB</span>
+    <span class="ig-wordmark-sub">Medical Informatics Hub</span>
   </a>
-{% else %}
-  <a id="project-logo" no-external="true" href="https://www.netzwerk-universitaetsmedizin.de/forschung/num-diz">
-{% if include.lang == 'de' %}
-    <img height="50" alt="NUM-DIZ (Netzwerk Universitätsmedizin — Datenintegrationszentrum)" src="{{site.data.info.assets}}assets/images/logo-num-diz-de.svg"/>
-{% else %}
-    <img height="50" alt="NUM-DIZ (Network of University Medicine — Data Integration Center)" src="{{site.data.info.assets}}assets/images/logo-num-diz-en.svg"/>
-{% endif %}
-  </a>
-{% endif %}
 </div>
 <!-- Font-size control (A / A+ / A++): three reader-selectable levels; level A
      is the untouched default. Logic in assets/js/font-size-control.js, the

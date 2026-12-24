@@ -6,12 +6,12 @@
    custom property that the ONE brand palette file linked after it declares -
    num-diz.css (the default) or mii.css (the { "design": "mii" } fallback).
    Exactly one palette file is loaded per build; see includes/fragment-css.html
-   and docs/styleguide.md §1/§10.
+   and the upstream documentation (docs/upstream.md)/§10.
 
    Linked AFTER the base template's stylesheets (project.css et al.), so no
    rule here needs !important. Seven rule blocks live here; six add NEW
    classes, the content-image block deliberately overrides base rules. Each is
-   explained at its own block and listed in docs/styleguide.md sections 3, 5,
+   explained at its own block and listed in the upstream documentation (docs/upstream.md) sections 3, 5,
    5a and 8. Keep that list short - a base rule countermanded here stops
    receiving base fixes. */
 
@@ -113,7 +113,7 @@
    HTML, not by reading the markup — see scripts/narrative-table-styles.test.mjs,
    which re-runs that check against fixtures.
 
-   Colours are the palette's --ig-table-* variables (docs/styleguide.md §5). */
+   Colours are the palette's --ig-table-* variables (the upstream documentation (docs/upstream.md)). */
 table:not([class]):not([style]):not([border]):not([data-fhir]) {
   border-collapse: collapse;
   margin-bottom: 10px;
@@ -346,3 +346,24 @@ html[data-fontsize="2"] #segment-footer { zoom: 1.25; }
 pre.json[class*="language-"] { background: #EFFFEF; padding: 5px; margin: 0 0 10px; font-size: 11px; text-shadow: none; }
 pre.json code[class*="language-"] { color: inherit; text-shadow: none; }
 pre.json code[class*="language-"] .token { color: inherit; background: transparent; text-shadow: none; font-weight: inherit; }
+
+/* wordmark - text mark in the header until a logo is approved
+   (includes/fragment-header.html). Colours come from the palette. */
+#project-nav .ig-wordmark {
+  display: inline-block;
+  line-height: 1.1;
+  text-decoration: none;
+  padding: 6px 0;
+}
+#project-nav .ig-wordmark-name {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--link-hover-color);
+}
+#project-nav .ig-wordmark-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--ig-status-text-color);
+}

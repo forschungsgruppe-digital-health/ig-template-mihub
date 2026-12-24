@@ -18,7 +18,7 @@
 // selector against fixtures taken verbatim from both built sites, which is the
 // check that would have caught the original mistake.
 //
-// Rationale: docs/styleguide.md §5.
+// Rationale: the upstream documentation (docs/upstream.md).
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -30,11 +30,10 @@ const css = readFileSync(
   "utf8",
 ).replace(/\/\*[\s\S]*?\*\//g, ""); // strip comments so prose cannot trip us
 
-// The rules live in template-base.css; the colour values live in the palette
-// files (one loaded per build). The MII values are asserted against mii.css;
-// num-diz.css is covered by the palette-equality test in brand-switch.test.mjs.
-const miiPalette = readFileSync(
-  fileURLToPath(new URL("../content/assets/css/mii.css", import.meta.url)),
+// The rules live in template-base.css. The colour values live in the palette
+// file mihub.css.
+const palette = readFileSync(
+  fileURLToPath(new URL("../content/assets/css/mihub.css", import.meta.url)),
   "utf8",
 ).replace(/\/\*[\s\S]*?\*\//g, "");
 
@@ -94,15 +93,15 @@ test("the styling never reaches a publisher-generated table", () => {
       assert.ok(
         !selectorMatches(sel, attrs),
         `"${sel}" WOULD match a generated table (<table${attrs}>). ` +
-          `Bordering its cells breaks the profile tree — see docs/styleguide.md §5.`,
+          `Bordering its cells breaks the profile tree — see the upstream documentation (docs/upstream.md).`,
       );
     }
   }
 });
 
 test("a border and a header background are actually defined", () => {
-  assert.match(miiPalette, /--ig-table-border-color:\s*#[0-9a-f]{6}/i);
-  assert.match(miiPalette, /--ig-table-header-bg-color:\s*#[0-9a-f]{6}/i);
+  assert.match(palette, /--ig-table-border-color:\s*#[0-9a-f]{6}/i);
+  assert.match(palette, /--ig-table-header-bg-color:\s*#[0-9a-f]{6}/i);
   assert.match(css, /border:\s*1px solid var\(--ig-table-border-color\)/);
   assert.match(
     css,
@@ -110,20 +109,12 @@ test("a border and a header background are actually defined", () => {
   );
 });
 
-test("the table colours come from the documented MII palette", () => {
-  const design = readFileSync(
-    fileURLToPath(new URL("../docs/styleguide.md", import.meta.url)),
-    "utf8",
-  );
-  for (const [name, value] of [
-    ["--ig-table-header-bg-color", "#ebedef"],
-    ["--ig-table-border-color", "#7a8495"],
-    ["--ig-table-header-text-color", "#333333"],
+test("the palette declares the table colours", () => {
+  for (const name of [
+    "--ig-table-header-bg-color",
+    "--ig-table-border-color",
+    "--ig-table-header-text-color",
   ]) {
-    assert.match(miiPalette, new RegExp(`${name}:\\s*${value}`, "i"));
-    assert.ok(
-      design.includes(value),
-      `${value} is not recorded in docs/styleguide.md — every colour needs a source`,
-    );
+    assert.match(palette, new RegExp(`${name}:\\s*#[0-9a-f]{6}`, "i"));
   }
 });

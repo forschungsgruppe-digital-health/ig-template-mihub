@@ -1,31 +1,32 @@
-id: de.medizininformatikinitiative.template.preview
-packageId: de.medizininformatikinitiative.template.preview
-canonical: https://github.com/medizininformatik-initiative/ig-template-mii-kds
-name: MIIKDSTemplatePreview
-title: MII KDS IG Template — Preview
+id: de.mihub.template.preview
+packageId: de.mihub.template.preview
+canonical: https://github.com/forschungsgruppe-digital-health/ig-template-mihub
+name: MiHUBTemplatePreview
+title: MiHUB-IG-Vorlage – Vorschau
 description: >-
-  Minimal preview IG that builds the de.medizininformatikinitiative.template IG
-  template standalone so its branding (header, footer, CSS, logo) is rendered
-  and visually reviewable in English (default) and German. Not an MII KDS
-  module.
+  Kleine Vorschau-IG, die das Template de.mihub.template allein baut, damit
+  Kopf, Fuß, Farben und Hinweisboxen auf Deutsch (Standard) und Englisch
+  geprüft werden können. Kein fachlicher Leitfaden.
 status: draft
-version: 1.4.2
+version: 0.1.0
 releaseLabel: ci-build
 fhirVersion: 4.0.1
 license: CC0-1.0
-copyrightYear: 2027+
+copyrightYear: 2026+
 publisher:
-  name: NUM-DIZ
-  url: https://www.netzwerk-universitaetsmedizin.de
+  name: MiHUB – Medical Informatics Hub (Forschungsgruppe Digital Health, TU Dresden)
+  url: https://mihub.digital
 jurisdiction: urn:iso:std:iso:3166#DE "Germany"
+# German is the default language. English is the translation. The English
+# pages, menu and field translations live under input/translations/en.
 parameters:
-  i18n-default-lang: en
+  i18n-default-lang: de
   i18n-lang:
-    - de
+    - en
   translation-sources:
-    - input/translations/de
+    - input/translations/en
 pages:
   index.md:
-    title: Home
+    title: Startseite
   translationinfo.md:
-    title: Translation information
+    title: Hinweise zur Übersetzung

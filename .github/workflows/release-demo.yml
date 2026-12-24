@@ -27,10 +27,7 @@
 #            'false' to skip the job (it then shows as "skipped", not failed).
 #            Same convention as ENABLE_PREVIEW / ENABLE_RELEASE_PLEASE.
 #
-# Terminology: auto-selected exactly as in ig-preview.yml — SU-TermServ via a
-#            local client-cert nginx proxy when all three SU_TERMSERV_CLIENT_*
-#            secrets are present, otherwise the HL7 tx.fhir.org fallback with a
-#            ::notice. The build never hard-fails for lack of the credential.
+# Terminology: https://tx.fhir.org, or the variable TX_SERVER. No credentials.
 #
 # Human-gated: this workflow publishes NOTHING that a human did not already
 #            gate. The gate is upstream and unchanged: Release Please's release
@@ -224,49 +221,22 @@ jobs:
         if: ${{ steps.tag.outputs.skip != 'true' }}
         run: gem install jekyll -v "${JEKYLL_VERSION}"
 
-      - name: Select terminology server (SU-TermServ if the client-cert secrets are present, else HL7 fallback)
+      - name: Select terminology server
         id: tx
-        if: ${{ steps.tag.outputs.skip != 'true' }}
         env:
-          SU_TERMSERV_CLIENT_CERT: ${{ secrets.SU_TERMSERV_CLIENT_CERT }}
-          SU_TERMSERV_CLIENT_KEY: ${{ secrets.SU_TERMSERV_CLIENT_KEY }}
-          SU_TERMSERV_CLIENT_PASSWORD: ${{ secrets.SU_TERMSERV_CLIENT_PASSWORD }}
+          TX_SERVER: ${{ vars.TX_SERVER }}
         run: |
           set -euo pipefail
-          # All three secrets, not just the certificate: the key is decrypted
-          # with the password below, so a partial set must fall back rather
-          # than fail the build (docs/secrets.md — deleting the three secrets
-          # one at a time must never break CI).
-          if [ -n "${SU_TERMSERV_CLIENT_CERT:-}" ] && [ -n "${SU_TERMSERV_CLIENT_KEY:-}" ] && [ -n "${SU_TERMSERV_CLIENT_PASSWORD:-}" ]; then
-            echo "SU-TermServ client certificate present — starting a local client-cert nginx proxy."
-            mkdir -p nginx/certs
-            # Pinned proxy config (kerndatensatz-meta, full commit SHA): forwards to
-            # https://ontoserver.mii-termserv.de with the client certificate.
-            curl -sSL -o nginx/nginx.conf \
-              https://raw.githubusercontent.com/medizininformatik-initiative/kerndatensatz-meta/1db2e534704d92e5ee0cde663ce3e7ccd8825fa7/.github/workflows/nginx.conf
-            echo "${SU_TERMSERV_CLIENT_CERT}" | base64 -d > nginx/certs/client-cert.pem
-            echo "${SU_TERMSERV_CLIENT_KEY}"  | base64 -d > nginx/certs/client-key-encrypted.key
-            openssl rsa -in nginx/certs/client-key-encrypted.key \
-              -out nginx/certs/client-key.key -passin env:SU_TERMSERV_CLIENT_PASSWORD
-            docker run -d --name su-termserv-proxy \
-              -v "$PWD/nginx/nginx.conf:/etc/nginx/nginx.conf:ro" \
-              -v "$PWD/nginx/certs:/etc/nginx/certs:ro" \
-              -p 8090:80 \
-              nginx:1.30.4-alpine@sha256:97d490c12ba55b4946b01546d1c3ed324e8d41ab1c9fcb2a616aa470620e5b46
-            for i in $(seq 1 10); do
-              if curl --head --silent --fail http://127.0.0.1:8090; then break; fi
-              sleep 2
-              if [ "$i" -eq 10 ]; then
-                echo "::error::SU-TermServ proxy did not come up"; docker logs su-termserv-proxy || true; exit 1
-              fi
-            done
-            echo "tx=http://127.0.0.1:8090/fhir" >> "$GITHUB_OUTPUT"
-            echo "mode=SU-TermServ (ontoserver.mii-termserv.de via local proxy)" >> "$GITHUB_OUTPUT"
-          else
-            echo "tx=https://tx.fhir.org" >> "$GITHUB_OUTPUT"
-            echo "mode=HL7 fallback (tx.fhir.org)" >> "$GITHUB_OUTPUT"
-            echo "::notice::No SU-TermServ credential — falling back to HL7 tx.fhir.org. Some MII-specific value sets may not fully expand. Supply SU_TERMSERV_CLIENT_CERT / _KEY / _PASSWORD to route terminology to SU-TermServ."
-          fi
+          # One public terminology server, no credentials. tx.fhir.org is the
+          # default and routes German terminologies to tx.fhir.de. The
+          # repository or organisation variable TX_SERVER overrides it.
+          tx="${TX_SERVER:-https://tx.fhir.org}"
+          case "${tx}" in
+            https://*) ;;
+            *) echo "::error::TX_SERVER must be an https URL."; exit 1 ;;
+          esac
+          echo "tx=${tx}" >> "$GITHUB_OUTPUT"
+          echo "mode=${tx}" >> "$GITHUB_OUTPUT"
 
       - name: Build the released demo IG (SUSHI + IG Publisher)
         if: ${{ steps.tag.outputs.skip != 'true' }}
@@ -281,18 +251,12 @@ jobs:
             "https://github.com/HL7/fhir-ig-publisher/releases/download/${PUBLISHER_VERSION}/publisher.jar"
           # Fail hard if the downloaded jar is not the pinned, verified artifact.
           echo "${PUBLISHER_SHA256}  publisher.jar" | sha256sum --check
-          # -fhir-settings allowlists the local SU-TermServ nginx proxy
-          # (http://127.0.0.1:8090) for the publisher's terminology access:
-          # publisher 2.3.1+ SSRF hardening can refuse plain-HTTP/private-
-          # network -tx targets without it (basis idiom, kerndatensatz-basis
-          # @190a3a18). Inert on the tx.fhir.org fallback path.
           # -trust-template: IG Publisher 3.x refuses a local template that ships
           # files other than the harmless kinds (here scripts/, .agents/, .js)
           # unless it is trusted. This build uses the checkout itself as the
           # template (ig.ini `template = #.`), so it trusts that folder - for
           # this run and this checkout only.
           java -Xmx6g -jar publisher.jar -ig ig.ini -tx "${TX}" \
-            -fhir-settings "${GITHUB_WORKSPACE}/.github/fhir-settings.json" \
             -trust-template "${GITHUB_WORKSPACE}"
 
       - name: Enforce QA gate (errors must be 0) and verify the rendered version
@@ -306,17 +270,9 @@ jobs:
           jq empty output/qa.json
           errs="$(jq -r '.errs // 0' output/qa.json)"
           echo "IG Publisher reported ${errs} error(s) (terminology: ${{ steps.tx.outputs.mode }})."
-          # QA gate SUSPENDED (2026-11-26): SU-TermServ no longer validates the
-          # language code 'de' against all-languages|4.0.1, so every build with
-          # German translations reports errors the template does not cause, and
-          # the v1.4.0 demo could not be published. Re-enable the four lines
-          # below once SU-TermServ is fixed. Until then the count is reported.
-          # if [ "${errs}" -ne 0 ]; then
-          #   echo "::error::Release demo build has ${errs} QA error(s); refusing to publish it. See output/qa.html."
-          #   exit 1
-          # fi
           if [ "${errs}" -ne 0 ]; then
-            echo "::warning::Release demo build has ${errs} QA error(s); publishing anyway while the QA gate is suspended. See output/qa.html."
+            echo "::error::Release demo build has ${errs} QA error(s); refusing to publish it. See output/qa.html."
+            exit 1
           fi
           # The whole point of this workflow: what was RENDERED must carry the
           # tag's version. Read it back from the generated ImplementationGuide
@@ -331,9 +287,6 @@ jobs:
           fi
           echo "Rendered demo verified at version ${built}."
 
-      - name: Stop terminology proxy
-        if: always()
-        run: docker rm -f su-termserv-proxy >/dev/null 2>&1 || true
 
       - name: Upload build output (qa report + rendered site)
         if: ${{ always() && steps.tag.outputs.skip != 'true' }}
