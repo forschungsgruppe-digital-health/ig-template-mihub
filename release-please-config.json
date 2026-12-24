@@ -19,7 +19,8 @@
           "path": "package-list.json",
           "jsonpath": "$.list[0].version"
         }
-      ]
+      ],
+      "release-as": "0.1.0"
     }
   },
   "changelog-sections": [
@@ -70,5 +71,7 @@
       "section": "Style",
       "hidden": true
     }
-  ]
+  ],
+  "bump-minor-pre-major": true,
+  "bump-patch-for-minor-pre-major": false
 }
