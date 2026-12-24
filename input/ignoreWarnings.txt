@@ -1,0 +1,7 @@
+== Suppressed Messages ==
+
+# The IG Publisher reads this file (input/ignoreWarnings.txt) to suppress
+# reviewed, non-actionable QA messages. Its mere ABSENCE is itself reported as
+# an error ("Suppressed messages file not found"), so the preview ships it.
+#
+# Add a message here only after confirming it is not a real problem, and say why.
