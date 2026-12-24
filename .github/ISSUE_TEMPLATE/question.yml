@@ -8,8 +8,7 @@ body:
       value: |
         **Is your question about FHIR, profiling, or the IG Publisher in general?**
         Those are answered faster in the community channels — see the links on the
-        "New issue" chooser (HL7 FHIR Zulip stream `german/mi-initiative`, MII Zulip
-        stream `MII-Kerndatensatz`). Use this form only for questions specific to
+        "New issue" chooser (HL7 FHIR community chat). Use this form only for questions specific to
         THIS template repository.
   - type: textarea
     id: question

@@ -8,7 +8,7 @@
 // contract in template-base.css, and that no page here skips a level with a
 // box title.
 //
-// Rationale: docs/styleguide.md §3.
+// Rationale: the upstream documentation (docs/upstream.md).
 
 import { test } from "node:test";
 import assert from "node:assert/strict";

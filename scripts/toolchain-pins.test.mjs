@@ -10,7 +10,7 @@
 // could be rendered with a different publisher than the branch previews it is
 // compared against.
 //
-// docs/maintenance.md is the prose side of the same rule. The module template
+// the upstream documentation (docs/upstream.md) is the prose side of the same rule. The module template
 // carries the identical test (scripts/toolchain-pins.test.mjs there).
 //
 // Run with:  node --test scripts/toolchain-pins.test.mjs
@@ -83,7 +83,7 @@ for (const [label, pattern] of [
 // The release demo must write ONLY under demo/<tag>/ on gh-pages, and must not
 // drop the .branch-name marker that makes a directory sweepable by
 // cleanup-gh-pages.yml. Both are load-bearing for the "released demos are
-// permanent" promise in the workflow header and in docs/workflows.md.
+// permanent" promise in the workflow header and in the upstream documentation (docs/upstream.md).
 test("release-demo.yml publishes under demo/<tag>/ and stays out of branches/", () => {
   const text = readIfPresent(".github/workflows/release-demo.yml");
   assert.ok(text, "release-demo.yml is missing");

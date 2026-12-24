@@ -9,7 +9,7 @@
 #            to 'false' to skip the job (it then shows as "skipped", not failed).
 # Human-gated: every proposed bump. A human reviews the changelog, updates the
 #            pin, recomputes the IG Publisher jar SHA-256, and merges via PR to
-#            dev (docs/recipes/review-a-dependency-update.md). Nothing here
+#            dev (the upstream documentation (docs/upstream.md)). Nothing here
 #            auto-merges or auto-floats a version.
 name: Dependency version check
 
@@ -100,5 +100,5 @@ jobs:
       # That path needs `contents: write` + `pull-requests: write` back in the
       # permissions block, and a `mode` input to opt into it.
       # NEVER auto-merge: the PR is a proposal; a human reviews and merges it
-      # (docs/recipes/review-a-dependency-update.md).
+      # (the upstream documentation (docs/upstream.md)).
       # ---------------------------------------------------------------------

@@ -39,8 +39,8 @@
 import { existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const REPO_NAME = "ig-template-mii-kds";
-const REPO_URL = "https://github.com/medizininformatik-initiative/ig-template-mii-kds";
+const REPO_NAME = "ig-template-mihub";
+const REPO_URL = "https://github.com/forschungsgruppe-digital-health/ig-template-mihub";
 
 /** A released-demo directory name: `v` + SemVer, pre-release suffix allowed. */
 const DEMO_TAG_RE = /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;

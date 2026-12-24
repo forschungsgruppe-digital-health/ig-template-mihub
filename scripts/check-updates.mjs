@@ -2,7 +2,7 @@
 // check-updates.mjs — compares this repo's pinned versions against the latest
 // available upstream and prints a Markdown drift report.
 //
-// Design rules (see docs/maintenance.md):
+// Design rules (see the upstream documentation (docs/upstream.md)):
 // - Pins are read from the REAL repo files (package/package.json, the CI
 //   workflow env) so this checker never becomes a second source of truth.
 // - Every row links the upstream changelog / release notes so a reviewer can
@@ -165,7 +165,7 @@ export function hasUpdates(rows) {
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN ?? "";
 
 async function fetchJson(url, { github = false } = {}) {
-  const headers = { "user-agent": "mii-ig-template-update-check" };
+  const headers = { "user-agent": "ig-template-update-check" };
   if (github && GITHUB_TOKEN) {
     // Authenticated GitHub API calls avoid the anonymous rate limit
     // (lesson from the MII KDS sample IG checker).
@@ -331,7 +331,7 @@ export function renderReport(rows) {
     "> Bumps are **proposed only** — never auto-merged, never auto-floated.",
     "> Review the linked changelog, update the pin in its real location, and —",
     "> for an IG Publisher bump — recompute the jar's SHA-256 next to the new",
-    "> version. Steps: `docs/recipes/review-a-dependency-update.md`.",
+    "> version. Steps: `the upstream documentation (docs/upstream.md)`.",
     "",
     "> `pin not found` rows are expected until the file/workflow that carries",
     "> the pin has landed; they are a reminder, not an error.",
