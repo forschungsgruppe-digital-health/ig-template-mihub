@@ -19,8 +19,7 @@
           "path": "package-list.json",
           "jsonpath": "$.list[0].version"
         }
-      ],
-      "release-as": "0.1.0"
+      ]
     }
   },
   "changelog-sections": [
