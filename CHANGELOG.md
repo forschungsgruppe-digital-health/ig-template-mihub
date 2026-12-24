@@ -2,6 +2,18 @@
 
 Release Please maintains this file from the Conventional Commits on `main`.
 
+## [0.1.1](https://github.com/forschungsgruppe-digital-health/ig-template-mihub/compare/v0.1.0...v0.1.1) (2026-12-24)
+
+
+### CI
+
+* trust the checked-out tag as template in the release demo build ([870cfc5](https://github.com/forschungsgruppe-digital-health/ig-template-mihub/commit/870cfc5d585d0ad9b72c5f96807793dcdceb3193))
+
+
+### Build
+
+* remove the release-as override after the first release ([acaf7d6](https://github.com/forschungsgruppe-digital-health/ig-template-mihub/commit/acaf7d6c6898494a5cbb3b6c8b654939e7501375))
+
 ## 0.1.0 (2026-12-24)
 
 
