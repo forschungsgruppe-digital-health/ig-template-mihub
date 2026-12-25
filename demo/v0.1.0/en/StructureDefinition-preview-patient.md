@@ -1,0 +1,93 @@
+# Vorschau-Patient - MiHUB-IG-Vorlage – Vorschau v0.1.0
+
+## Resource Profile: Vorschau-Patient 
+
+**Usages:**
+
+* This Profile is not used by any profiles in this Specification
+
+You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/de.mihub.template.preview|current/StructureDefinition/StructureDefinition-preview-patient.json)
+
+### Formal Views of Profile Content
+
+ [Description Differentials, Snapshots, and other representations](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#structure-definitions). 
+
+ 
+
+Other representations of profile: [CSV](../StructureDefinition-preview-patient.csv), [Excel](../StructureDefinition-preview-patient.xlsx), [Schematron](../StructureDefinition-preview-patient.sch) 
+
+
+
+## Resource Content
+
+```json
+{
+  "resourceType" : "StructureDefinition",
+  "id" : "preview-patient",
+  "url" : "https://github.com/forschungsgruppe-digital-health/ig-template-mihub/StructureDefinition/preview-patient",
+  "version" : "0.1.0",
+  "name" : "PreviewPatient",
+  "title" : "Vorschau-Patient",
+  "status" : "draft",
+  "date" : "2026-12-25T00:36:07+00:00",
+  "publisher" : "MiHUB – Medical Informatics Hub (Forschungsgruppe Digital Health, TU Dresden)",
+  "contact" : [{
+    "name" : "MiHUB – Medical Informatics Hub (Forschungsgruppe Digital Health, TU Dresden)",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://mihub.digital"
+    }]
+  }],
+  "description" : "Kleines Profil, das nur für die Profilseite der Vorschau existiert.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DE",
+      "display" : "Germany"
+    }]
+  }],
+  "fhirVersion" : "4.0.1",
+  "mapping" : [{
+    "identity" : "rim",
+    "uri" : "http://hl7.org/v3",
+    "name" : "RIM Mapping"
+  },
+  {
+    "identity" : "cda",
+    "uri" : "http://hl7.org/v3/cda",
+    "name" : "CDA (R2)"
+  },
+  {
+    "identity" : "w5",
+    "uri" : "http://hl7.org/fhir/fivews",
+    "name" : "FiveWs Pattern Mapping"
+  },
+  {
+    "identity" : "v2",
+    "uri" : "http://hl7.org/v2",
+    "name" : "HL7 v2 Mapping"
+  },
+  {
+    "identity" : "loinc",
+    "uri" : "http://loinc.org",
+    "name" : "LOINC code for the element"
+  }],
+  "kind" : "resource",
+  "abstract" : false,
+  "type" : "Patient",
+  "baseDefinition" : "http://hl7.org/fhir/StructureDefinition/Patient",
+  "derivation" : "constraint",
+  "differential" : {
+    "element" : [{
+      "id" : "Patient",
+      "path" : "Patient"
+    },
+    {
+      "id" : "Patient.name",
+      "path" : "Patient.name",
+      "min" : 1
+    }]
+  }
+}
+
+```

@@ -1,0 +1,99 @@
+/* mihub.css - the MiHUB palette of de.mihub.template
+   ======================================================================
+
+   PALETTE FILE ONLY. It declares CSS custom properties and nothing else: the
+   fhir2.base.template ":root" variables plus the template's own
+   --ig-table-* and --ig-highlight-* variables that the rule blocks in
+   template-base.css consume. includes/fragment-css.html links this file on
+   every build. scripts/palette.test.mjs checks the variable set and the
+   contrast ratios.
+
+   Source of the colours: MiHUB corporate design (colour table and the colour
+   scheme of the presentation template, retrieved 2026-10-01): #003C73,
+   #1E6EA6, #348693, #63A466, #8DC63F, #51687C, #A463A1, #E79315.
+   Values marked DERIVED are tints or shades computed from a palette colour
+   so that WCAG 2.1 AA (4.5:1 text, 3:1 non-text) holds. They are not part of
+   the corporate design and need confirmation by the MiHUB coordination. */
+
+:root {
+  /* 1. IG title/status text on the white header: MiHUB slate #51687C
+        (5.80:1 on white, AA). */
+  --ig-status-text-color: #51687C;
+
+  /* 2. Navbar: MiHUB logo blue #1E6EA6 (accent1; white text on it 5.47:1,
+        AA). Alternative if a darker bar is wanted: #003C73 (11.09:1). */
+  --navbar-bg-color: #1E6EA6;
+
+  /* 5. Decorative 8px top stripe: MiHUB light green #8DC63F (accent4; carries
+        no text, so no contrast requirement). */
+  --stripe-bg-color: #8DC63F;
+
+  /* 6-8. Menu buttons: hover = MiHUB dark blue #003C73 (white on it
+        11.09:1), active = slate #51687C (5.80:1), text white. */
+  --btn-hover-color: #003C73;
+  --btn-active-color: #51687C;
+  --btn-text-color: #ffffff;
+
+  /* 9-12. Selected/hovered dropdown-item gradient: dark blue -> logo blue
+        (white text >= 5.47:1 on both ends). The section-divider gradient of
+        the slide template runs #1E6EA6 -> #348693, but white normal-size text
+        on #348693 is only 4.22:1, so the darker pair is used here. */
+  --btn-gradient-start-color: #003C73;
+  --btn-gradient-end-color: #1E6EA6;
+  --btn-gradient-start-color-alpha: #ff003C73;
+  --btn-gradient-end-color-alpha: #ff1E6EA6;
+
+  /* 13-14. Hyperlinks: logo blue #1E6EA6 (5.47:1 on white, AA); hover dark
+        blue #003C73 (11.09:1). The slide template's hyperlink colour #E79315
+        is a contrast colour "sparsam einsetzen" and only 2.45:1 on white, so
+        it is not used for links. */
+  --link-color: #1E6EA6;
+  --link-hover-color: #003C73;
+
+  /* 3-4. Footer: one uniform band in MiHUB slate #51687C (white on it
+        5.80:1, AA), the same role the MII palette gives its slate. */
+  --footer-bg-color: #51687C;
+  --footer-container-bg-color: #51687C;
+
+  /* 25-26. Footer links + highlight: white (5.80:1 on the footer slate). */
+  --footer-hyperlink-text-color: #ffffff;
+  --footer-highlight-text-color: #ffffff;
+
+  /* 27-28. Breadcrumb: MiHUB light grey #E8E8E8 (lt2 of the slide theme)
+        with body text #333333 (10.31:1, AAA). */
+  --breadcrumb-bg-color: #E8E8E8;
+  --breadcrumb-text-color: #333333;
+
+  /* 21-22. Header band and container: white, matching the white logo
+        background (same reasoning as mii.css). */
+  --ig-header-color: #ffffff;
+  --ig-header-container-color: #ffffff;
+
+  /* Narrative tables: light grey header fill (#E8E8E8), slate border
+        (#51687C: 5.80:1 on white, 4.73:1 on the header fill, both above the
+        3:1 non-text bar), body-text colour for the header text. */
+  --ig-table-header-bg-color: #E8E8E8;
+  --ig-table-border-color: #51687C;
+  --ig-table-header-text-color: #333333;
+
+  /* Highlight boxes. Backgrounds are 12 % tints of a palette colour
+     (DERIVED), borders and headings are palette colours or DERIVED shades so
+     that borders reach >= 3:1 and headings >= 4.5:1 on their background.
+     Red stays at the template's own values: the MiHUB palette has no red,
+     and red is an IG-Publisher warning signal, not a brand surface. */
+  --ig-highlight-blue-bg-color: #E4EEF4;      /* DERIVED tint of #1E6EA6 */
+  --ig-highlight-blue-border-color: #1E6EA6;  /* 4.65:1 on the tint */
+  --ig-highlight-blue-heading-color: #003C73; /* 9.42:1 on the tint */
+  --ig-highlight-green-bg-color: #ECF4ED;     /* DERIVED tint of #63A466 */
+  --ig-highlight-green-border-color: #4F8352; /* DERIVED shade, 3.98:1 */
+  --ig-highlight-green-heading-color: #365A38;/* DERIVED shade, 7.00:1 */
+  --ig-highlight-orange-bg-color: #FCF2E3;    /* DERIVED tint of #E79315 */
+  --ig-highlight-orange-border-color: #B97611;/* DERIVED shade, 3.35:1 */
+  --ig-highlight-orange-heading-color: #744A0A;/* DERIVED shade, 6.95:1 */
+  --ig-highlight-red-bg-color: #fbeaea;
+  --ig-highlight-red-border-color: #c0392b;
+  --ig-highlight-red-heading-color: #8f2318;
+  --ig-highlight-grey-bg-color: #F1F3F5;      /* DERIVED tint of #51687C */
+  --ig-highlight-grey-border-color: #51687C;  /* 5.21:1 on the tint */
+  --ig-highlight-grey-heading-color: #415363; /* DERIVED shade, 7.15:1 */
+}

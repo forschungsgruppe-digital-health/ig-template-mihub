@@ -1,0 +1,21 @@
+# de.mihub.template.preview#0.1.0: MiHUB-IG-Vorlage – Vorschau(de)
+
+## Pages
+
+* [Startseite](index.md)
+* [Artefaktübersicht](artifacts.md)
+* [Hinweise zur Übersetzung](translationinfo.md)
+
+## Resources
+
+### Logicals
+
+* [Vorschaumodell](StructureDefinition-preview-model.md)
+
+### Resource Profiles
+
+* [Vorschau-Patient](StructureDefinition-preview-patient.md)
+
+### ImplementationGuides
+
+* [MiHUB-IG-Vorlage – Vorschau](ImplementationGuide-de.mihub.template.preview.md)

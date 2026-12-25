@@ -1,0 +1,20 @@
+{
+  "url" : "https://github.com/forschungsgruppe-digital-health/ig-template-mihub/ImplementationGuide/de.mihub.template.preview",
+  "name" : "MiHUBTemplatePreview",
+  "title" : "MiHUB-IG-Vorlage – Vorschau",
+  "description" : "Kleine Vorschau-IG, die das Template de.mihub.template allein baut, damit Kopf, Fuß, Farben und Hinweisboxen auf Deutsch (Standard) und Englisch geprüft werden können. Kein fachlicher Leitfaden.",
+  "status" : "draft",
+  "package-id" : "de.mihub.template.preview",
+  "ig-ver" : "0.1.0",
+  "date" : "Fri, 25 Dec, 2026 00:36:07 +0000",
+  "dateISO8601" : "2026-12-25T00:36:07+00:00",
+  "errs" : 0,
+  "warnings" : 10,
+  "hints" : 7,
+  "broken-links" : 4,
+  "suppressed-hints" : 0,
+  "suppressed-warnings" : 0,
+  "version" : "4.0.1",
+  "tool" : "6.0.0-snapshot1 (3)",
+  "maxMemory" : 1071425048
+}

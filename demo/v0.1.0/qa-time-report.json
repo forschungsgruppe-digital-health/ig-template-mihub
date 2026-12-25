@@ -1,0 +1,254 @@
+{
+  "date" : "Fri, 25 Dec, 2026 00:36:07 +0000",
+  "doco" : "For each file: start is seconds after start activity occurred. Length = milliseconds activity took",
+  "files" : [{
+    "name" : "/fsh-generated/resources/ImplementationGuide-de.mihub.template.preview.json",
+    "size" : 2599,
+    "processes" : [{
+      "activity" : "load",
+      "start" : 30,
+      "length" : 18
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 30,
+      "length" : 16
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 30,
+      "length" : 147
+    },
+    {
+      "activity" : "validate",
+      "start" : 32,
+      "length" : 1779
+    },
+    {
+      "activity" : "translate",
+      "start" : 34,
+      "length" : 11
+    },
+    {
+      "activity" : "generate1",
+      "start" : 34,
+      "length" : 80
+    },
+    {
+      "activity" : "generate2",
+      "start" : 36,
+      "length" : 101
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 45,
+      "length" : 2
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-preview-model.json",
+    "size" : 1212,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 30,
+      "length" : 4
+    },
+    {
+      "activity" : "load",
+      "start" : 30,
+      "length" : 8
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 30,
+      "length" : 9
+    },
+    {
+      "activity" : "load-configure",
+      "start" : 30,
+      "length" : 2
+    },
+    {
+      "activity" : "scan",
+      "start" : 30,
+      "length" : 1
+    },
+    {
+      "activity" : "loadDepInfo",
+      "start" : 30,
+      "length" : 1
+    },
+    {
+      "activity" : "loadInfo",
+      "start" : 30,
+      "length" : 1
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 30,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 30,
+      "length" : 417
+    },
+    {
+      "activity" : "validate",
+      "start" : 31,
+      "length" : 658
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 34,
+      "length" : 1
+    },
+    {
+      "activity" : "translate",
+      "start" : 34,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 34,
+      "length" : 24
+    },
+    {
+      "activity" : "generate2",
+      "start" : 36,
+      "length" : 740
+    },
+    {
+      "activity" : "generate2",
+      "start" : 38,
+      "length" : 1038
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 45,
+      "length" : 2
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-preview-patient.json",
+    "size" : 691,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 30,
+      "length" : 2
+    },
+    {
+      "activity" : "load",
+      "start" : 30,
+      "length" : 5
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 30,
+      "length" : 84
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 31,
+      "length" : 51
+    },
+    {
+      "activity" : "validate",
+      "start" : 31,
+      "length" : 430
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 34,
+      "length" : 1
+    },
+    {
+      "activity" : "translate",
+      "start" : 34,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 34,
+      "length" : 128
+    },
+    {
+      "activity" : "generate2",
+      "start" : 37,
+      "length" : 985
+    },
+    {
+      "activity" : "generate2",
+      "start" : 39,
+      "length" : 334
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 45,
+      "length" : 10
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 49,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/includes/menu.xml",
+    "size" : 391,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 38,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/fsh-generated/includes/fsh-link-references.md",
+    "size" : 113
+  },
+  {
+    "name" : "/input/data/repo.json",
+    "size" : 104,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 38,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/translationinfo.md",
+    "size" : 983,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 38,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/index.md",
+    "size" : 1493,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 38,
+      "length" : 2
+    }]
+  },
+  {
+    "name" : "/temp/pages/_includes/artifacts.xml",
+    "size" : 216,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 38,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/temp/pages/_includes/fragment-artifacts-table.html",
+    "size" : 4240,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 38,
+      "length" : 1
+    }]
+  }]
+}
