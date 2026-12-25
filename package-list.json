@@ -5,7 +5,7 @@
   "introduction": "IG Publisher template with the MiHUB design, derived from fhir2.base.template (pinned to the fixed release 1.1.1)",
   "list": [
     {
-      "version": "0.1.0",
+      "version": "0.1.1",
       "desc": "Source at https://github.com/forschungsgruppe-digital-health/ig-template-mihub",
       "path": "https://github.com/forschungsgruppe-digital-health/ig-template-mihub",
       "status": "ci-build",

@@ -2,6 +2,28 @@
 
 Release Please maintains this file from the Conventional Commits on `main`.
 
+## [0.1.1](https://github.com/forschungsgruppe-digital-health/ig-template-mihub/compare/v0.1.0...v0.1.1) (2026-12-25)
+
+
+### Toolchain and maintenance
+
+* add a mailmap that shows agent commits under the maintainer ([e37e249](https://github.com/forschungsgruppe-digital-health/ig-template-mihub/commit/e37e249f608f9716cdb51399fba883043c91bfe8))
+
+
+### CI
+
+* trust the checked-out tag as template in the release demo build ([cb81cb3](https://github.com/forschungsgruppe-digital-health/ig-template-mihub/commit/cb81cb36371c36ef8581ade8fdca94087aab9602))
+
+
+### Documentation
+
+* state in the README that the repository is not for production use ([37f87cf](https://github.com/forschungsgruppe-digital-health/ig-template-mihub/commit/37f87cf421149e4e2d5771e964439b54c44a24df))
+
+
+### Build
+
+* remove the release-as override after the first release ([86d7033](https://github.com/forschungsgruppe-digital-health/ig-template-mihub/commit/86d7033f84661a75e841241baa7885c37f2fb935))
+
 ## 0.1.0 (2026-12-24)
 
 
