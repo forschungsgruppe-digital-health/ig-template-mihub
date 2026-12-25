@@ -8,7 +8,7 @@ description: >-
   Kopf, Fuß, Farben und Hinweisboxen auf Deutsch (Standard) und Englisch geprüft
   werden können. Kein fachlicher Leitfaden.
 status: draft
-version: 0.1.0
+version: 0.1.1
 releaseLabel: ci-build
 fhirVersion: 4.0.1
 license: CC0-1.0
