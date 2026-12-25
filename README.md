@@ -1,5 +1,12 @@
 # ig-template-mihub
 
+> **Not for production use — AI-generated working basis.** This template was
+> created by *vibe coding* with an AI coding agent, not by *augmented coding*:
+> the content, scripts, workflows and documentation were generated largely
+> autonomously and have not been reviewed line by line by a human. It is a
+> working basis of the research group. Do not use it in production or in any
+> clinical setting.
+
 IG Publisher template for the FHIR Implementation Guides of MiHUB (Medical Informatics Hub). Package id `de.mihub.template`, derived from `fhir2.base.template` 1.1.1.
 
 The template carries the look of the guides: header, footer, colours, highlight boxes and table styles. It contains no profiles and no clinical content.
